@@ -13,8 +13,8 @@ using Universal.Common.Net.Http;
 
 namespace Universal.ScrapingBee.Client
 {
-    /// <summary>A single-attempt client for ScrapingBee's HTML, search, and usage APIs.</summary>
-    public class ScrapingBeeClient : HttpServiceClient
+    /// <summary>A single-attempt client for the ScrapingBee APIs.</summary>
+    public partial class ScrapingBeeClient : HttpServiceClient
     {
         /// <summary>The default API base URI.</summary>
         public static Uri DefaultBaseUri { get; } = new Uri("https://app.scrapingbee.com/api/v1/");
@@ -23,6 +23,26 @@ namespace Universal.ScrapingBee.Client
         {
             JsonSerializer serializer = JsonSerializer.Create(new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
             return JObject.FromObject(request, serializer);
+        }
+
+        private static string SerializeQuery(JObject parameters)
+        {
+            List<string> query = new List<string>();
+            foreach (JProperty parameter in parameters.Properties())
+            {
+                if (parameter.Name == "api_key")
+                {
+                    throw new ArgumentException("Configure authentication through the client API key.", nameof(parameters));
+                }
+                if (parameter.Value.Type != JTokenType.Null)
+                {
+                    string value = parameter.Value.Type == JTokenType.String
+                        ? parameter.Value.Value<string>()!
+                        : parameter.Value.ToString(Formatting.None);
+                    query.Add(Uri.EscapeDataString(parameter.Name) + "=" + Uri.EscapeDataString(value));
+                }
+            }
+            return string.Join("&", query);
         }
 
         private static T Deserialize<T>(string content)
@@ -44,6 +64,22 @@ namespace Universal.ScrapingBee.Client
             if (page < 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(page), "Page numbers start at one.");
+            }
+        }
+
+        private static void ValidateRequired(string? value, string field)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException($"{field} is required.", "request");
+            }
+        }
+
+        private static void ValidatePage(int? page, string name)
+        {
+            if (page < 1)
+            {
+                throw new ArgumentOutOfRangeException(name, "Page numbers and counts must be positive.");
             }
         }
 
@@ -227,21 +263,10 @@ namespace Universal.ScrapingBee.Client
 
         private Uri BuildUri(string path, JObject parameters)
         {
-            Universal.Common.UriBuilder uriBuilder = new Universal.Common.UriBuilder(new Uri(BaseUri, path));
-            foreach (JProperty parameter in parameters.Properties())
+            System.UriBuilder uriBuilder = new System.UriBuilder(new Uri(BaseUri, path))
             {
-                if (parameter.Name == "api_key")
-                {
-                    throw new ArgumentException("Configure authentication through the client API key.", nameof(parameters));
-                }
-                if (parameter.Value.Type != JTokenType.Null)
-                {
-                    string value = parameter.Value.Type == JTokenType.String
-                        ? parameter.Value.Value<string>()!
-                        : parameter.Value.ToString(Formatting.None);
-                    uriBuilder.AddQuery(parameter.Name, value);
-                }
-            }
+                Query = SerializeQuery(parameters)
+            };
             return uriBuilder.Uri;
         }
 

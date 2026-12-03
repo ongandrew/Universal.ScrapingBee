@@ -8,11 +8,11 @@
     <Title>Universal.ScrapingBee.Client</Title>
     <Version>1.0.0</Version>
     <Authors>Andrew Ong</Authors>
-    <Description>Client for ScrapingBee page scraping, extraction, browser scenarios, search, and account usage.</Description>
+    <Description>Client for the ScrapingBee scraping, search, Amazon, Walmart, ChatGPT, Gemini, YouTube, proxy, and usage APIs.</Description>
     <PackageTags>Universal ScrapingBee Client Scraping Search</PackageTags>
     <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
     <PackageReadmeFile>Package.md</PackageReadmeFile>
-    <PackageReleaseNotes>Initial release supporting the HTML, Google Search, Fast Search, and usage APIs.</PackageReleaseNotes>
+    <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />

@@ -12,7 +12,7 @@ namespace Universal.ScrapingBee.Client
     [TestClass]
     [TestCategory("Live")]
     [DoNotParallelize]
-    public class ScrapingBeeClientLiveTests
+    public partial class ScrapingBeeClientLiveTests
     {
         private const string ApiKey = "82Q360U0UMFDDVJN71VLDTDZW3850LKZAG4S0NMNC1IWPZSM3MZA39HBJYL9B5X7MHKW0N9OY4EJY0QL";
 
@@ -132,7 +132,9 @@ namespace Universal.ScrapingBee.Client
         }
 
         [TestMethod]
-        public async Task ScrapeJsonAsync_PostWithTargetHeaders_ForwardsBodyAndHeaders()
+        [DataRow("POST")]
+        [DataRow("PUT")]
+        public async Task ScrapeJsonAsync_RequestBodyWithTargetHeaders_ForwardsBodyAndHeaders(string method)
         {
             using ScrapingBeeClient client = new ScrapingBeeClient(ApiKey);
             using StringContent content = new StringContent("{\"message\":\"ScrapingBee integration test\"}", Encoding.UTF8, "application/json");
@@ -140,12 +142,12 @@ namespace Universal.ScrapingBee.Client
             {
                 Url = "https://httpbin.org/anything",
                 RenderJs = false,
-                Method = HttpMethod.Post,
+                Method = new HttpMethod(method),
                 Content = content,
                 Headers = { ["X-Client-Test"] = "Universal.ScrapingBee" }
             });
 
-            Assert.AreEqual("POST", result["method"]!.Value<string>());
+            Assert.AreEqual(method, result["method"]!.Value<string>());
             Assert.AreEqual("ScrapingBee integration test", result["json"]!["message"]!.Value<string>());
             Assert.AreEqual("Universal.ScrapingBee", result["headers"]!["X-Client-Test"]!.Value<string>());
         }

@@ -13,7 +13,7 @@ using Newtonsoft.Json.Linq;
 namespace Universal.ScrapingBee.Client
 {
     [TestClass]
-    public class ScrapingBeeClientTests
+    public partial class ScrapingBeeClientTests
     {
         [TestMethod]
         public async Task ScrapeAsync_ComplexParameters_EncodesValuesOnceAndPreservesServiceDefaults()
