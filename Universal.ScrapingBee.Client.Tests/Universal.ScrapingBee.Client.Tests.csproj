@@ -1,0 +1,12 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseVSTest>true</UseVSTest>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Universal.ScrapingBee.Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Universal.ScrapingBee.Client/Universal.ScrapingBee.Client.csproj" />
+  </ItemGroup>
+</Project>

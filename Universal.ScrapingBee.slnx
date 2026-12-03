@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Universal.ScrapingBee.Client/Universal.ScrapingBee.Client.csproj" />
+  <Project Path="Universal.ScrapingBee.Client.Tests/Universal.ScrapingBee.Client.Tests.csproj" />
+</Solution>

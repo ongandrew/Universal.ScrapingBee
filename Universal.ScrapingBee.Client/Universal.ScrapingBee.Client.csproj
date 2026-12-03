@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Title>Universal.ScrapingBee.Client</Title>
+    <Version>1.0.0</Version>
+    <Authors>Andrew Ong</Authors>
+    <Description>Client for ScrapingBee page scraping, extraction, browser scenarios, search, and account usage.</Description>
+    <PackageTags>Universal ScrapingBee Client Scraping Search</PackageTags>
+    <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
+    <PackageReadmeFile>Package.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial release supporting the HTML, Google Search, Fast Search, and usage APIs.</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Universal.Common.Net.Http" Version="5.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Package.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
