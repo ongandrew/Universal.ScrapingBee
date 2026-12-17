@@ -6,17 +6,17 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>Universal.ScrapingBee.Client</Title>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Andrew Ong</Authors>
     <Description>Client for the ScrapingBee scraping, search, Amazon, Walmart, ChatGPT, Gemini, YouTube, proxy, and usage APIs.</Description>
     <PackageTags>Universal ScrapingBee Client Scraping Search</PackageTags>
     <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
     <PackageReadmeFile>Package.md</PackageReadmeFile>
-    <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updates Universal.Common.Net.Http to 5.2.2 for shared HTTP client lifetime and response cleanup fixes.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Universal.Common.Net.Http" Version="5.2.0" />
+    <PackageReference Include="Universal.Common.Net.Http" Version="5.2.2" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Package.md" Pack="true" PackagePath="/" />
